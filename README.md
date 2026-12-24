@@ -1,6 +1,8 @@
 # Benagram Incident
 
-A text-based adventure game built with Ionic/Angular featuring natural language processing and immersive chat-style gameplay.
+A conversational interactive-fiction prototype built with Angular 19, Ionic 8, and TypeScript. Players explore rooms and interact with story objects through typed natural-language commands.
+
+**Status:** Personal prototype. Local source and development commands are available; no hosted release is documented here.
 
 ## 🎮 Game Overview
 
@@ -18,7 +20,7 @@ Benagram Incident is a modern text adventure game that combines classic interact
 
 ### Prerequisites
 
-- Node.js (v16 or higher)
+- Node.js 22 LTS (compatible with Angular 19)
 - npm or pnpm
 - Angular CLI (for development)
 
@@ -26,7 +28,7 @@ Benagram Incident is a modern text adventure game that combines classic interact
 
 ```bash
 # Clone the repository
-git clone <repository-url>
+git clone https://github.com/Julias0/benagram-incident.git
 cd benagram-incident
 
 # Install dependencies
@@ -38,9 +40,17 @@ pnpm install
 npm run dev
 ```
 
-The game will be available at `http://localhost:8100`
+Open the local URL printed by the Angular development server (normally `http://localhost:4200`).
 
 ## 🏗️ Architecture
+
+```mermaid
+flowchart TD
+    UI[Chat interface] --> M[MessageService: parse and validate]
+    M --> R[RoomService: route room and object actions]
+    R --> S[StateService: RxJS game state]
+    S --> UI
+```
 
 ### Core Services
 
@@ -155,9 +165,9 @@ npx cap open android
 Run the test suite:
 
 ```bash
-npm test                 # Run tests once
-npm run test:watch       # Watch mode
-npm run test:coverage    # With coverage report
+npm test                         # Angular/Karma tests
+npm test -- --watch=false        # Run once
+npm test -- --code-coverage      # Coverage
 ```
 
 ## 🚀 Deployment
@@ -187,11 +197,11 @@ npm run build
 
 ## 📄 License
 
-[Add your license information here]
+No license is declared in the current README.
 
 ## 📞 Support
 
-[Add support contact information or links to issues/discussions]
+Use the [issue tracker](https://github.com/Julias0/benagram-incident/issues) to report bugs.
 
 ---
 
