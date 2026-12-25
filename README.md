@@ -2,7 +2,7 @@
 
 A conversational interactive-fiction prototype built with Angular 19, Ionic 8, and TypeScript. Players explore rooms and interact with story objects through typed natural-language commands.
 
-**Status:** Personal prototype. Local source and development commands are available; no hosted release is documented here.
+**Status:** Personal prototype. Local source and development commands are available; no hosted release is documented here. A clean build has not been verified against the current dependency versions.
 
 ## 🎮 Game Overview
 
@@ -12,9 +12,9 @@ Benagram Incident is a modern text adventure game that combines classic interact
 
 - **Natural Language Processing**: Type commands in plain English using compromise.js
 - **Chat-Style Interface**: Modern conversational UI similar to messaging apps
-- **Cross-Platform**: Runs on web, iOS, and Android via Capacitor
+- **Cross-Platform**: Ionic UI with Capacitor integration; native builds are not verified
 - **Real-time State Management**: Reactive game state using RxJS
-- **Analytics Integration**: Player behavior tracking with PostHog
+- **Analytics Integration**: PostHog captures game messages, including full player-entered text
 
 ## 🚀 Quick Start
 
@@ -25,6 +25,8 @@ Benagram Incident is a modern text adventure game that combines classic interact
 - Angular CLI (for development)
 
 ### Installation
+
+**Before running:** The current dependency manifest lists Capacitor Android 7 alongside Capacitor core and CLI 6, and the npm lockfile is out of sync. Align the Capacitor versions and regenerate the lockfile before expecting a reproducible install. The current analytics implementation sends full typed commands and game replies to PostHog. Disable analytics in a local test or demo build before entering messages.
 
 ```bash
 # Clone the repository
@@ -176,8 +178,10 @@ npm test -- --code-coverage      # Coverage
 
 ```bash
 npm run build
-# Deploy dist/ folder to your hosting service
+# Verify the browser output directory containing index.html under www/
 ```
+
+Do not publish a playable demo until the dependency versions are aligned, the build is verified, and analytics are disabled or appropriately configured for visitors.
 
 ### Mobile App Stores
 
